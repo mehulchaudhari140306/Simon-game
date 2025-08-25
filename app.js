@@ -39,22 +39,28 @@ function levelUp() {
 
 function checkans(idx) {
     if (userSeq[idx] == gameSeq[idx]) {
-        // console.log("Same value");
         if (userSeq.length == gameSeq.length) {
             setTimeout(levelUp, 1000);
         }
     } else {
         if (level == 0) {
-            h2.innerHTML = `Game over ! Your Score was <b>${level}</b> Max Score :<b>${maxscore}</b><br>Press any key to Start Again .`
+            h2.innerHTML = `Game over! Your Score was <b>${level}</b> Max Score: <b>${maxscore}</b><br>Press any key to Start Again.`;
         } else {
             maxscore = Math.max(level - 1, maxscore);
-            h2.innerHTML = `Game over ! Your Score was <b>${level - 1}</b> Max Score :<b>${maxscore}</b><br>Press any key to Start Again .`
-
+            h2.innerHTML = `Game over! Your Score was <b>${level - 1}</b> Max Score: <b>${maxscore}</b><br>Press any key to Start Again.`;
         }
+        
         document.querySelector("body").style.backgroundColor = "red";
-        setTimeout(function () {
+        setTimeout(function() {
             document.querySelector("body").style.backgroundColor = "aqua";
         }, 150);
+        
+        // Show start button again on game over for mobile
+        if (window.innerWidth <= 768) {
+            startButton.style.display = "block";
+            h2.innerHTML += "<br>Or tap the Start button to play again.";
+        }
+        
         reset();
     }
 }
@@ -107,3 +113,4 @@ allbtns.forEach(btn => {
         this.classList.remove('pulse');
     });
 });
+
