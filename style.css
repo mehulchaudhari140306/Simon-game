@@ -271,6 +271,14 @@ h2 {
         transform: translateX(-50%);
         bottom: 20px;
     }
+    .start-btn {
+        display: block; /* Ensure it's visible on mobile */
+    }
+    
+    /* Show the button again when game is over */
+    .start-btn.show {
+        display: block;
+    }
 }
 
 @media (max-width: 480px) {
@@ -317,3 +325,4 @@ h2 {
 .pulse {
     animation: pulse 0.5s ease-in-out;
 }
+
